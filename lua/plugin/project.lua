@@ -8,6 +8,17 @@ local M = {
 }
 
 function M.config()
+  -- Upstream project.nvim still uses the deprecated buffer-client lookup.
+  require("project_nvim.project").find_lsp_root = function()
+    local ignored = require("project_nvim.config").options.ignore_lsp
+    for _, client in ipairs(vim.lsp.get_clients({ bufnr = 0 })) do
+      local filetypes = client.config.filetypes or {}
+      if client.root_dir and vim.tbl_contains(filetypes, vim.bo.filetype) and not vim.tbl_contains(ignored, client.name) then
+        return client.root_dir, client.name
+      end
+    end
+  end
+
   require("project_nvim").setup({
     active = true,
     on_config_done = nil,
