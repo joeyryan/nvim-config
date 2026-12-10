@@ -13,7 +13,7 @@ local M = {
   },
   event = "VeryLazy",
   keys = {
-    { "<leader>o", "<cmd>AerialToggle!<CR>", desc = "Toggle Aerial" },
+    { "<leader>o", "<cmd>AerialToggle!<CR>", mode = { "n", "v" }, desc = "Toggle Aerial" },
   },
   opts = {
     backends = { "lsp", "treesitter", "markdown", "asciidoc", "man" },

@@ -1,4 +1,50 @@
 -- Language parsing tools for code highlighting, folding, indentation, etc.
+local textobjects = {
+  ["function.outer"] = "af",
+  ["function.inner"] = "if",
+  ["class.outer"] = "at",
+  ["class.inner"] = "it",
+  ["call.outer"] = "ac",
+  ["call.inner"] = "ic",
+  ["parameter.outer"] = "aa",
+  ["parameter.inner"] = "ia",
+  ["loop.outer"] = "al",
+  ["loop.inner"] = "il",
+  ["conditional.outer"] = "ai",
+  ["conditional.inner"] = "ii",
+  ["comment.outer"] = "a/",
+  ["comment.inner"] = "i/",
+  ["block.outer"] = "ab",
+  ["block.inner"] = "ib",
+  ["statement.outer"] = "as",
+  ["scopename.inner"] = "is",
+  ["attribute.outer"] = "aA",
+  ["attribute.inner"] = "iA",
+  ["frame.outer"] = "aF",
+  ["frame.inner"] = "iF",
+}
+
+local function map_textobjects(event)
+  local lang = vim.treesitter.language.get_lang(event.match)
+  local ok, query = pcall(vim.treesitter.query.get, lang, "textobjects")
+  if not ok or not query then
+    return
+  end
+
+  -- Leave native text objects available when the language has no matching capture.
+  local undo = { vim.b[event.buf].undo_ftplugin }
+  for _, capture in ipairs(query.captures) do
+    local key = textobjects[capture]
+    if key then
+      vim.keymap.set({ "x", "o" }, key, function()
+        require("nvim-treesitter-textobjects.select").select_textobject("@" .. capture, "textobjects")
+      end, { buffer = event.buf, desc = "Select " .. capture })
+      table.insert(undo, ("silent! xunmap <buffer> %s|silent! ounmap <buffer> %s"):format(key, key))
+    end
+  end
+  vim.b[event.buf].undo_ftplugin = table.concat(undo, "|")
+end
+
 local M = {
   "nvim-treesitter/nvim-treesitter",
   event = { "BufReadPost", "BufNewFile" },
@@ -6,7 +52,15 @@ local M = {
   dependencies = {
     {
       "nvim-treesitter/nvim-treesitter-textobjects",
-      event = "VeryLazy",
+      event = "FileType",
+      opts = { select = { lookahead = true } },
+      config = function(_, opts)
+        require("nvim-treesitter-textobjects").setup(opts)
+        vim.api.nvim_create_autocmd("FileType", {
+          group = vim.api.nvim_create_augroup("TreesitterTextobjectKeymaps", { clear = true }),
+          callback = map_textobjects,
+        })
+      end,
     },
     {
       "JoosepAlviste/nvim-ts-context-commentstring",
@@ -57,36 +111,6 @@ function M.config()
     },
     indent = { enable = true },
     autotag = { enable = true },
-    textobjects = {
-      select = {
-        enable = true,
-        lookahead = true,
-        keymaps = {
-          ["af"] = "@function.outer",
-          ["if"] = "@function.inner",
-          ["at"] = "@class.outer",
-          ["it"] = "@class.inner",
-          ["ac"] = "@call.outer",
-          ["ic"] = "@call.inner",
-          ["aa"] = "@parameter.outer",
-          ["ia"] = "@parameter.inner",
-          ["al"] = "@loop.outer",
-          ["il"] = "@loop.inner",
-          ["ai"] = "@conditional.outer",
-          ["ii"] = "@conditional.inner",
-          ["a/"] = "@comment.outer",
-          ["i/"] = "@comment.inner",
-          ["ab"] = "@block.outer",
-          ["ib"] = "@block.inner",
-          ["as"] = "@statement.outer",
-          ["is"] = "@scopename.inner",
-          ["aA"] = "@attribute.outer",
-          ["iA"] = "@attribute.inner",
-          ["aF"] = "@frame.outer",
-          ["iF"] = "@frame.inner",
-        },
-      },
-    },
   })
 end
 

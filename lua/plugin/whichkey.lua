@@ -3,6 +3,15 @@ local M = {
   "folke/which-key.nvim",
   -- commit="53b6085",
   event = "VeryLazy",
+  keys = {
+    {
+      "<C-Space>",
+      function()
+        require("which-key").show({ keys = vim.g.mapleader })
+      end,
+      desc = "Show leader mappings",
+    },
+  },
 }
 
 function M.config()
@@ -26,7 +35,6 @@ function M.config()
     { "<leader>db", "<cmd>lua require'dap'.step_back()<cr>", desc = "Step Back", nowait = true, remap = false },
     { "<leader>dc", "<cmd>lua require'dap'.continue()<cr>", desc = "Continue", nowait = true, remap = false },
     { "<leader>dd", "<cmd>lua require'dap'.disconnect()<cr>", desc = "Disconnect", nowait = true, remap = false },
-    { "<leader>dg", "<cmd>lua require'dap'.session()<cr>", desc = "Get Session", nowait = true, remap = false },
     { "<leader>di", "<cmd>lua require'dap'.step_into()<cr>", desc = "Step Into", nowait = true, remap = false },
     { "<leader>do", "<cmd>lua require'dap'.step_over()<cr>", desc = "Step Over", nowait = true, remap = false },
     { "<leader>dp", "<cmd>lua require'dap'.pause()<cr>", desc = "Pause", nowait = true, remap = false },
@@ -93,7 +101,6 @@ function M.config()
     { "<leader>lt", "<cmd>Telescope lsp_type_definitions<cr>", desc = "Type Definitions", nowait = true, remap = false },
     { "<leader>lw", "<cmd>Telescope lsp_workspace_symbols<cr>", desc = "Workspace Symbols", nowait = true, remap = false },
     { "<leader>n", "<cmd>enew<cr>", desc = "New File", nowait = true, remap = false },
-    { "<leader>o", "<cmd>AerialToggle!<CR>", desc = "Aerial", nowait = true, remap = false },
     { "<leader>q", "<cmd>confirm qa<CR>", desc = "Quit", nowait = true, remap = false },
     { "<leader>t", group = "Trouble", nowait = true, remap = false },
     { "<leader>td", "<cmd>Trouble diagnostics toggle filter.buf=0<cr>", desc = "Document Diagnostics", nowait = true, remap = false },
@@ -103,8 +110,6 @@ function M.config()
     { "<leader>tq", "<cmd>Trouble quickfix toggle<cr>", desc = "Quickfix", nowait = true, remap = false },
     { "<leader>tt", "<cmd>Trouble diagnostics toggle<cr>", desc = "Toggle", nowait = true, remap = false },
     { "<leader>tw", "<cmd>Trouble diagnostics toggle<cr>", desc = "Workspace Diagnostics", nowait = true, remap = false },
-    { "<leader>vc", "<cmd>VimtexCompile<cr>", desc = "Vimtex Compile", nowait = true, remap = false },
-    { "<leader>vp", "<cmd>VimtexView<cr>", desc = "Vimtex Preview", nowait = true, remap = false },
     { "<leader>w", "<cmd>w<CR>", desc = "Save", nowait = true, remap = false },
   }
 
@@ -126,7 +131,6 @@ function M.config()
       { "<leader>e", "<cmd>NvimTreeFocus<CR>", desc = "Explorer", nowait = true, remap = false },
       { "<leader>h", "<cmd>nohlsearch<CR>", desc = "No Highlight", nowait = true, remap = false },
       { "<leader>n", "<cmd>enew<cr>", desc = "New File", nowait = true, remap = false },
-      { "<leader>o", "<cmd>AerialToggle!<CR>", desc = "Aerial", nowait = true, remap = false },
       { "<leader>q", "<cmd>confirm qa<CR>", desc = "Quit", nowait = true, remap = false },
       { "<leader>w", "<cmd>w<CR>", desc = "Save", nowait = true, remap = false },
     },

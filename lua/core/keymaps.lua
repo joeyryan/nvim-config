@@ -18,9 +18,6 @@ keymap("n", "<Space>", "", opts)
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "
 
--- Bring up the keybinding list (WhichKey)
-keymap("n", "<C-Space>", "<cmd>WhichKey \\<space><cr>", opts)
-
 -- 2024-03-08 - I don't know what this is for... disabling for now
 -- keymap("n", "<C-i>", "<C-i>", opts)
 
