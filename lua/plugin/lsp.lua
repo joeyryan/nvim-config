@@ -35,9 +35,10 @@ local function on_attach(client, bufnr)
   keymap(bufnr, "n", "gi", "<cmd>lua require('trouble').toggle('lsp_implementations')<cr>", opts)
   keymap(bufnr, "n", "gr", "<cmd>lua require('trouble').toggle('lsp_references')<cr>", opts)
 
-  if client.name == "rust_analyzer" and client:supports_method(vim.lsp.protocol.Methods.textDocument_inlayHint) then
-    vim.lsp.inlay_hint.enable(true, { bufnr = bufnr })
-  end
+  ---- Disabled inlay hints by default. Uncomment below to enable inlay hints automatically ----
+  -- if client.name == "rust_analyzer" and client:supports_method(vim.lsp.protocol.Methods.textDocument_inlayHint) then
+  --   vim.lsp.inlay_hint.enable(true, { bufnr = bufnr })
+  -- end
 
   if client.server_capabilities.codeLensProvider then
     vim.lsp.codelens.refresh({ bufnr = bufnr })
