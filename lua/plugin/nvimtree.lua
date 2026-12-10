@@ -2,6 +2,9 @@
 local M = {
   "nvim-tree/nvim-tree.lua",
   event = "VeryLazy",
+  keys = {
+    { "<leader>e", "<cmd>NvimTreeFocus<CR>", mode = { "n", "v" }, desc = "Focus explorer" },
+  },
 }
 
 function M.config()

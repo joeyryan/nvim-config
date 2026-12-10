@@ -27,7 +27,7 @@ vim.api.nvim_create_autocmd("FileType", {
     "checkhealth",
   },
   callback = function(event)
-    vim.keymap.set("n", "q", "<cmd>close<CR>", { buffer = event.buf, silent = true })
+    vim.keymap.set("n", "q", "<cmd>close<CR>", { buffer = event.buf, silent = true, desc = "Close window" })
     vim.bo[event.buf].buflisted = false
   end,
 })

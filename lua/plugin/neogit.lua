@@ -2,6 +2,9 @@
 local M = {
   "neogitorg/neogit",
   event = "VeryLazy",
+  keys = {
+    { "<leader>gg", "<cmd>Neogit<CR>", desc = "Open Neogit" },
+  },
 }
 
 function M.config()

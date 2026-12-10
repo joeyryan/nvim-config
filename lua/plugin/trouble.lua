@@ -1,7 +1,14 @@
--- Project management support that integrates with Telescope
+-- Lists for diagnostics, locations, and LSP results
 local M = {
   "folke/trouble.nvim",
   event = "VeryLazy",
+  cmd = "Trouble",
+  keys = {
+    { "<leader>td", "<cmd>Trouble diagnostics toggle filter.buf=0<CR>", desc = "Document diagnostics" },
+    { "<leader>tl", "<cmd>Trouble loclist toggle<CR>", desc = "Location list" },
+    { "<leader>tq", "<cmd>Trouble quickfix toggle<CR>", desc = "Quickfix list" },
+    { "<leader>tt", "<cmd>Trouble diagnostics toggle<CR>", desc = "Workspace diagnostics" },
+  },
 }
 
 function M.config()

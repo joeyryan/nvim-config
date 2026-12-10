@@ -7,6 +7,26 @@ local M = {
   },
   lazy = true,
   cmd = "Telescope",
+  keys = {
+    { "<leader><leader>", "<cmd>Telescope buffers<CR>", desc = "Open buffers" },
+    { "<leader>\\c", "<cmd>Telescope colorscheme<CR>", desc = "Colorscheme" },
+    { "<leader>fC", "<cmd>Telescope commands<CR>", desc = "Commands" },
+    { "<leader>fH", "<cmd>Telescope highlights<CR>", desc = "Highlights" },
+    { "<leader>fM", "<cmd>Telescope man_pages<CR>", desc = "Man pages" },
+    { "<leader>fR", "<cmd>Telescope registers<CR>", desc = "Registers" },
+    { "<leader>fb", "<cmd>Telescope buffers previewer=false<CR>", desc = "Find buffer without preview" },
+    { "<leader>ff", "<cmd>Telescope find_files<CR>", desc = "Find files" },
+    { "<leader>fh", "<cmd>Telescope help_tags<CR>", desc = "Help tags" },
+    { "<leader>fk", "<cmd>Telescope keymaps<CR>", desc = "Keymaps" },
+    { "<leader>fl", "<cmd>Telescope resume<CR>", desc = "Resume last search" },
+    { "<leader>fr", "<cmd>Telescope oldfiles<CR>", desc = "Recent files" },
+    { "<leader>ft", "<cmd>Telescope live_grep<CR>", desc = "Find text" },
+    { "<leader>fw", "<cmd>Telescope grep_string<CR>", desc = "Find word under cursor" },
+    { "<leader>gC", "<cmd>Telescope git_bcommits<CR>", desc = "Commits for current file" },
+    { "<leader>gb", "<cmd>Telescope git_branches<CR>", desc = "Git branches" },
+    { "<leader>gc", "<cmd>Telescope git_commits<CR>", desc = "Git commits" },
+    { "<leader>go", "<cmd>Telescope git_status<CR>", desc = "Open changed file" },
+  },
 }
 
 function M.config()
@@ -174,10 +194,6 @@ function M.config()
 
   telescope.load_extension("fzf")
   telescope.load_extension("ui-select")
-
-  -- TODO: This stopped working, so I defined it in whichkey.lua
-  -- local keymap = vim.api.nvim_set_keymap
-  -- keymap("n", "<leader><leader>", "<cmd>Telescope buffers<CR>", { desc = "Open list of buffers" })
 end
 
 return M

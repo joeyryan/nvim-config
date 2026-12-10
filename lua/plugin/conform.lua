@@ -2,6 +2,15 @@
 local M = {
   "stevearc/conform.nvim",
   event = "VeryLazy",
+  keys = {
+    {
+      "<leader>af",
+      function()
+        require("conform").format()
+      end,
+      desc = "Format buffer",
+    },
+  },
   opts = {
     formatters_by_ft = {
       javascript = { "prettier" },

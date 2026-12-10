@@ -2,6 +2,9 @@
 local M = {
   "ahmedkhalf/project.nvim",
   event = "VeryLazy",
+  keys = {
+    { "<leader>fp", "<cmd>Telescope projects<CR>", desc = "Find projects" },
+  },
 }
 
 function M.config()

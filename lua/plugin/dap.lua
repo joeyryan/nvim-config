@@ -7,6 +7,50 @@ local M = {
     "rcarriga/nvim-dap-ui",
     "theHamsta/nvim-dap-virtual-text",
   },
+  keys = {
+    {
+      "<leader>dC",
+      function()
+        require("dap").run_to_cursor()
+      end,
+      desc = "Run to cursor",
+    },
+    {
+      "<leader>dU",
+      function()
+        require("dapui").toggle({ reset = true })
+      end,
+      desc = "Toggle debug UI",
+    },
+    {
+      "<leader>db",
+      function()
+        require("dap").step_back()
+      end,
+      desc = "Step back",
+    },
+    { "<leader>dc", "<cmd>DapContinue<CR>", desc = "Start or continue debugging" },
+    {
+      "<leader>dd",
+      function()
+        require("dap").disconnect()
+      end,
+      desc = "Disconnect",
+    },
+    { "<leader>di", "<cmd>DapStepInto<CR>", desc = "Step into" },
+    { "<leader>do", "<cmd>DapStepOver<CR>", desc = "Step over" },
+    { "<leader>dp", "<cmd>DapPause<CR>", desc = "Pause" },
+    {
+      "<leader>dq",
+      function()
+        require("dap").close()
+      end,
+      desc = "Close debug session",
+    },
+    { "<leader>dr", "<cmd>DapToggleRepl<CR>", desc = "Toggle debug REPL" },
+    { "<leader>dt", "<cmd>DapToggleBreakpoint<CR>", desc = "Toggle breakpoint" },
+    { "<leader>du", "<cmd>DapStepOut<CR>", desc = "Step out" },
+  },
 }
 
 local function executable(name)

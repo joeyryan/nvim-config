@@ -23,25 +23,49 @@ local servers = {
   -- "cmake", -- currently broken because it requires python3 version 3.13 or lower, and i have version 3.14.6
 }
 
+local function set_lsp_keymaps(event)
+  local bufnr = event.buf
+  -- Servers can register capabilities after attaching. Resolve providers when a key is pressed.
+  local function map(key, action, desc, mode)
+    vim.keymap.set(mode or "n", key, action, { buffer = bufnr, silent = true, desc = desc })
+  end
+
+  map("gD", vim.lsp.buf.declaration, "Go to declaration")
+  map("gd", vim.lsp.buf.definition, "Go to definition")
+  map("K", function()
+    vim.lsp.buf.hover({ max_width = 100, wrap = true, border = "single" })
+  end, "Hover documentation")
+  map("gl", vim.diagnostic.open_float, "Show diagnostic")
+  map("gi", "<cmd>Trouble lsp_implementations toggle<CR>", "Implementations in Trouble")
+  map("gr", "<cmd>Trouble lsp_references toggle<CR>", "References in Trouble")
+
+  map("<leader>aa", vim.lsp.buf.code_action, "Code action", { "n", "v" })
+  map("<leader>al", vim.lsp.codelens.run, "Run code lens")
+  map("<leader>ar", vim.lsp.buf.rename, "Rename symbol")
+  map("<leader>ld", "<cmd>Telescope lsp_definitions<CR>", "Definitions")
+  map("<leader>lh", function()
+    local filter = { bufnr = bufnr }
+    vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled(filter), filter)
+  end, "Toggle inlay hints")
+  map("<leader>li", "<cmd>Telescope lsp_implementations<CR>", "Implementations")
+  map("<leader>lr", "<cmd>Telescope lsp_references<CR>", "References")
+  map("<leader>ls", "<cmd>Telescope lsp_document_symbols<CR>", "Document symbols")
+  map("<leader>lt", "<cmd>Telescope lsp_type_definitions<CR>", "Type definitions")
+  map("<leader>lw", "<cmd>Telescope lsp_workspace_symbols<CR>", "Workspace symbols")
+end
+
 local function on_attach(client, bufnr)
-  local opts = { noremap = true, silent = true }
-  local keymap = vim.api.nvim_buf_set_keymap
-  keymap(bufnr, "n", "gD", "<cmd>lua vim.lsp.buf.declaration()<CR>", opts)
-  keymap(bufnr, "n", "gd", "<cmd>lua vim.lsp.buf.definition()<CR>", opts)
-  keymap(bufnr, "n", "K", "<cmd>lua vim.lsp.buf.hover({ max_width = 100, wrap = true, border = 'single' })<CR>", opts)
-  keymap(bufnr, "n", "gl", "<cmd>lua vim.diagnostic.open_float()<CR>", opts)
-
-  -- Modified gi and gr to use Trouble, which is a nicer list view than quickfix
-  keymap(bufnr, "n", "gi", "<cmd>lua require('trouble').toggle('lsp_implementations')<cr>", opts)
-  keymap(bufnr, "n", "gr", "<cmd>lua require('trouble').toggle('lsp_references')<cr>", opts)
-
   ---- Disabled inlay hints by default. Uncomment below to enable inlay hints automatically ----
   -- if client.name == "rust_analyzer" and client:supports_method(vim.lsp.protocol.Methods.textDocument_inlayHint) then
   --   vim.lsp.inlay_hint.enable(true, { bufnr = bufnr })
   -- end
 
   if client.server_capabilities.codeLensProvider then
-    vim.lsp.codelens.refresh({ bufnr = bufnr })
+    if vim.lsp.codelens.enable then
+      vim.lsp.codelens.enable(true, { bufnr = bufnr })
+    else
+      vim.lsp.codelens.refresh({ bufnr = bufnr })
+    end
   end
 end
 
@@ -93,6 +117,11 @@ local function setup_lsp()
 
   vim.diagnostic.config(default_diagnostic_config)
 
+  vim.api.nvim_create_autocmd("LspAttach", {
+    group = vim.api.nvim_create_augroup("LspKeymaps", { clear = true }),
+    callback = set_lsp_keymaps,
+  })
+
   -- Setup LSP for each server using native Neovim 0.11+ API
   for _, server in pairs(servers) do
     local opts = {
@@ -117,6 +146,9 @@ local M = {
   {
     "neovim/nvim-lspconfig",
     event = { "BufReadPre", "BufNewFile" },
+    keys = {
+      { "<leader>\\l", "<cmd>checkhealth vim.lsp<CR>", desc = "LSP info" },
+    },
     config = setup_lsp,
   },
 

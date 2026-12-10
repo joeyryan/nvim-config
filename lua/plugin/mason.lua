@@ -2,6 +2,9 @@
 local M = {
   "williamboman/mason-lspconfig.nvim",
   event = { "VeryLazy" },
+  keys = {
+    { "<leader>\\m", "<cmd>Mason<CR>", desc = "Mason info" },
+  },
   dependencies = {
     {
       "williamboman/mason.nvim",
