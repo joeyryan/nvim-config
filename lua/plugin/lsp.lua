@@ -19,6 +19,7 @@ local servers = {
   "omnisharp",
   "terraformls",
   "rust_analyzer",
+  "qmlls",
   "asm_lsp",
   -- "cmake", -- currently broken because it requires python3 version 3.13 or lower, and i have version 3.14.6
 }
@@ -36,7 +37,9 @@ local function set_lsp_keymaps(event)
     vim.lsp.buf.hover({ max_width = 100, wrap = true, border = "single" })
   end, "Hover documentation")
   map("gl", vim.diagnostic.open_float, "Show diagnostic")
-  map("gi", "<cmd>Trouble lsp_implementations toggle<CR>", "Implementations in Trouble")
+  map("gi", function()
+    require("trouble").toggle(implementation_source())
+  end, "Implementations in Trouble")
   map("gr", "<cmd>Trouble lsp_references toggle<CR>", "References in Trouble")
 
   map("<leader>aa", vim.lsp.buf.code_action, "Code action", { "n", "v" })
@@ -47,7 +50,9 @@ local function set_lsp_keymaps(event)
     local filter = { bufnr = bufnr }
     vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled(filter), filter)
   end, "Toggle inlay hints")
-  map("<leader>li", "<cmd>Telescope lsp_implementations<CR>", "Implementations")
+  map("<leader>li", function()
+    require("telescope.builtin")[implementation_source()]()
+  end, "Implementations")
   map("<leader>lr", "<cmd>Telescope lsp_references<CR>", "References")
   map("<leader>ls", "<cmd>Telescope lsp_document_symbols<CR>", "Document symbols")
   map("<leader>lt", "<cmd>Telescope lsp_type_definitions<CR>", "Type definitions")

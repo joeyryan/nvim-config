@@ -45,6 +45,29 @@ local function map_textobjects(event)
   vim.b[event.buf].undo_ftplugin = table.concat(undo, "|")
 end
 
+local function enable_qml_highlighting()
+  local function highlight(bufnr)
+    if vim.treesitter.language.add("qmljs") then
+      vim.treesitter.start(bufnr, "qmljs")
+      vim.b[bufnr].undo_ftplugin = (vim.b[bufnr].undo_ftplugin or "") .. "\ncall v:lua.vim.treesitter.stop()"
+    end
+  end
+
+  vim.api.nvim_create_autocmd("FileType", {
+    group = vim.api.nvim_create_augroup("QmlHighlight", { clear = true }),
+    pattern = { "qml", "qmljs" },
+    callback = function(event)
+      highlight(event.buf)
+    end,
+  })
+  -- The first QML file may already be open when the parser finishes installing.
+  for _, bufnr in ipairs(vim.api.nvim_list_bufs()) do
+    if vim.api.nvim_buf_is_loaded(bufnr) and vim.treesitter.language.get_lang(vim.bo[bufnr].filetype) == "qmljs" then
+      highlight(bufnr)
+    end
+  end
+end
+
 local M = {
   "nvim-treesitter/nvim-treesitter",
   event = { "BufReadPost", "BufNewFile" },
@@ -78,7 +101,7 @@ local M = {
 
 function M.config()
   ---@diagnostic disable-next-line: missing-fields
-  require("nvim-treesitter").install({
+  local install = require("nvim-treesitter").install({
     "html",
     "lua",
     "markdown",
@@ -93,6 +116,7 @@ function M.config()
     "tsx",
     "terraform",
     "rust",
+    "qmljs",
     "c",
     "cpp",
     "yaml",
@@ -100,6 +124,7 @@ function M.config()
     "vim",
     "vimdoc",
   })
+  install:await(vim.schedule_wrap(enable_qml_highlighting))
   require("nvim-treesitter").setup({
     ignore_install = {},
     sync_install = false,
