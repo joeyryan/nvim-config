@@ -67,10 +67,11 @@ return {
         },
       },
       lens = {
+        -- Disabled lens for now, change below to re-enable
+        enable = false,
         debug = {
           enable = true,
         },
-        enable = true,
         implementations = {
           enable = true,
         },
